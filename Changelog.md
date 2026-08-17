@@ -391,7 +391,7 @@ straight to `canvas` calls, won out.
   still real and still useful -- rendering the *identical* chart at a
   higher pixel density is a genuine, generically useful capability --
   but "increase sharpness" needed one more piece: `canvas_mojo/resize.mojo`'s
-  new `downsample()` (see canvas_mojo/ROADMAP.md's own entry for the full
+  new `downsample()` (see canvas_mojo's own wiki Changelog's entry for the full
   supersampling story) is what every `dataviz_mojo/examples/` file actually
   pairs `scale` with now -- render 3x, then shrink back down to the
   original target size -- see this section's own closing paragraph for
@@ -470,7 +470,7 @@ straight to `canvas` calls, won out.
   first place. The honest answer -- yes for sharpness specifically,
   but no for the raster investment as a whole -- led to adding SVG as
   a second backend `Plot` renders through, not a replacement for the
-  first (see canvas_mojo/ROADMAP.md's own `DrawTarget`/`SvgCanvas` entry
+  first (see canvas_mojo's own wiki Changelog's `DrawTarget`/`SvgCanvas` entry
   for the trait design and the two real wrong turns building it took,
   including a genuine Mojo ownership-tracking limitation hit and
   abandoned along the way).
@@ -515,7 +515,7 @@ straight to `canvas` calls, won out.
   needed zero changes to become backend-agnostic; it already only
   ever produced numbers, never called a draw primitive directly.
 
-  Tests: `canvas_mojo/tests/test_svg.mojo` (14, see canvas_mojo/ROADMAP.md's own
+  Tests: `canvas_mojo/tests/test_svg.mojo` (14, see canvas_mojo's own wiki Changelog's
   entry) cover `SvgCanvas` in isolation; five more in `test_plot.mojo`
   confirm `render_svg()` end to end for POINT/LINE/BAR/ARC and its own
   validation raise, each reusing already-hand-derived pixel math from
@@ -571,7 +571,7 @@ straight to `canvas` calls, won out.
 
   The blocker the original gap named -- cell-boundary math needs a
   target's own `width`/`height`, which isn't part of `DrawTarget`
-  (deliberately; see canvas_mojo/ROADMAP.md's own `DrawTarget` entry for
+  (deliberately; see canvas_mojo's own wiki Changelog's `DrawTarget` entry for
   why a same-named trait method would collide with `Canvas.width`'s
   own field) -- turned out not to need a trait change at all:
   `_render_facets_generic` simply takes `width`/`height` as plain
@@ -615,7 +615,7 @@ straight to `canvas` calls, won out.
   **Donut** -- `Theme.donut_inner_radius_fraction` (default 0.0, an
   ordinary pie) switches `_render_arc`'s own wedge-drawing loop from
   `target.fill_arc_aa` to a new `target.fill_ring_sector_aa`, added to
-  `DrawTarget` itself (see canvas_mojo/ROADMAP.md's own entry for the
+  `DrawTarget` itself (see canvas_mojo's own wiki Changelog's entry for the
   trait/`SvgCanvas` side of this and a real cross-compilation-context
   floating-point bug it surfaced along the way) -- a *fraction* of the
   outer radius `_render_arc` already computes, not a fixed pixel

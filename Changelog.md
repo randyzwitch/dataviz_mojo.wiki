@@ -1,10 +1,30 @@
 # dataviz_mojo changelog
 
+> **This page stops at v0.11.0.** For anything after it, read the
+> [release notes](https://github.com/randyzwitch/dataviz_mojo/releases),
+> which have been the real changelog since: they are written at tag time,
+> they name the issues, and they say what broke.
+>
+> Everything below is kept because it is the *design* history rather
+> than a list of changes -- why the grammar-of-graphics vocabulary won,
+> why ticks use Heckbert's algorithm, why `Theme` is one config struct.
+> That reasoning is still current even where the code has moved on.
+>
+> Read it with one caveat: the last entry, under "Removed," argues this
+> package does not need a `Table`/`DataFrame` abstraction because a 1-D
+> array is the only data shape any chart needs. v0.13.0 reversed that --
+> 80 one-call functions take a `dataframe_mojo` `DataFrame` now
+> ([#364](https://github.com/randyzwitch/dataviz_mojo/issues/364),
+> [#743](https://github.com/randyzwitch/dataviz_mojo/issues/743)). The
+> entry stays as a record of what was believed at the time, which is
+> what a build history is for.
+
 A build history: what was built, when, and why -- in the order things
 were built, for whoever (human or Claude) picks this codebase back up
 later without the original context. This is a record of decisions
-already made, not a plan for what's still ahead -- see
-[Backlog](Backlog) for that.
+already made, not a plan for what's still ahead -- see the
+[issue tracker](https://github.com/randyzwitch/dataviz_mojo/issues) for
+that.
 
 See the conversation this came out of for the full paradigm discussion
 (grammar-of-graphics vs. Vega/Vega-Lite vs. d3 vs. ECharts vs.
